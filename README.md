@@ -78,11 +78,10 @@ import serial
 import time
 import pygame
 pygame.mixer.init()
-alert_sound = pygame.mixer.Sound("alert.wav") # Ensure the file is in the 
-same folder
+alert_sound same folder
 try:
 arduino = serial.Serial('COM3', 9600, timeout=1)
-time.sleep(2) # Give time to Arduino to reset
+time.sleep(2) 
 except:
 print("⚠️ Could not connect to Arduino on COM3.")
 arduino = None
@@ -111,8 +110,8 @@ DROWSY_THRESH = 0.25
 sleep_counter = 0
 drowsy_counter = 0
 active_counter = 0
-sleep_limit = 60 # ~3 seconds at 20 FPS
-drowsy_limit = 30 # ~1.5 seconds
+sleep_limit = 60 
+drowsy_limit = 30 
 active_limit = 15
 status = ""
 color = (0, 255, 0)
@@ -179,7 +178,7 @@ cv2.putText(frame, status, (100, 100), cv2.FONT_HERSHEY_SIMPLEX,
 for (x, y) in shape_np:
 cv2.circle(frame, (x, y), 1, (255, 255, 255), -1)
 cv2.imshow("Driver Drowsiness Detection", frame)
-if cv2.waitKey(1) == 27: # ESC key
+if cv2.waitKey(1) == 27: 
 break
 cap.release()
 cv2.destroyAllWindows()
