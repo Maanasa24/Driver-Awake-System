@@ -75,26 +75,24 @@ from imutils import face_utils
 import serial
 import time
 import pygame
-# --------- Pygame setup for alert sound ---------
 pygame.mixer.init()
 alert_sound = pygame.mixer.Sound("alert.wav") # Ensure the file is in the 
 same folder
-# --------- Connect to Arduino ---------
 try:
 arduino = serial.Serial('COM3', 9600, timeout=1)
 time.sleep(2) # Give time to Arduino to reset
 except:
 print("⚠️ Could not connect to Arduino on COM3.")
 arduino = None
-# --------- Camera setup ---------
+
 cap = cv2.VideoCapture(0)
 if not cap.isOpened():
 print("❌ Error: Could not open webcam.")
 exit()
-# --------- Load dlib's models ---------
+
 detector = dlib.get_frontal_face_detector()
 predictor = dlib.shape_predictor("shape_predictor_68_face_landmarks.dat")
-# --------- Eye aspect ratio calculation ---------
+
 def euclidean(ptA, ptB):
 return np.linalg.norm(ptA - ptB)
 def eye_aspect_ratio(eye_points):
@@ -105,7 +103,7 @@ B = euclidean(eye_points[2], eye_points[4])
 C = euclidean(eye_points[0], eye_points[3])
 ear = (A + B) / (2.0 * C)
 return ear
-# --------- Thresholds and counters ---------
+
 SLEEP_THRESH = 0.21
 DROWSY_THRESH = 0.25
 sleep_counter = 0
@@ -118,7 +116,7 @@ status = ""
 color = (0, 255, 0)
 sleep_alert_played = False
 drowsy_alert_played = False
-# --------- Main loop ---------
+
 while True:
 ret, frame = cap.read()
 if not ret:
@@ -173,7 +171,7 @@ if arduino:
 arduino.write(b'b')
 sleep_alert_played = False
 drowsy_alert_played = False
-# Draw status and landmarks
+
 cv2.putText(frame, status, (100, 100), cv2.FONT_HERSHEY_SIMPLEX, 
 1.2, color, 3)
 for (x, y) in shape_np:
