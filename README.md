@@ -67,6 +67,8 @@ void loop() {
   }
 }
 Arduino code
+
+
 ```
 import cv2
 import numpy as np
@@ -181,4 +183,5 @@ if cv2.waitKey(1) == 27: # ESC key
 break
 cap.release()
 cv2.destroyAllWindows()
+
 ```
