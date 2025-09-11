@@ -68,7 +68,7 @@ void loop() {
 }
 Arduino code
 
-
+## Code 2
 ```
 import cv2
 import numpy as np
